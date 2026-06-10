@@ -3,6 +3,7 @@ from llama_index.core.agent.workflow import FunctionAgent
 from llama_index.core.workflow import Context
 from llama_index.core.base.llms.types import ChatMessage, MessageRole
 from llama_index.llms.openai_like import OpenAILike
+from Email import send_email
 
 
 # Define a simple calculator tool
@@ -23,9 +24,9 @@ llm = OpenAILike(
 
 # Create an agent workflow with our calculator tool
 agent = FunctionAgent(
-    tools=[],
+    tools=[send_email],
     llm=llm,
-    system_prompt="You are a helpful assistant that can do basic math.",
+    system_prompt="You are a helpful assistant that can do basic math and send emails",
 )
 
 ctx = Context(agent)
