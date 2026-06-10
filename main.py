@@ -1,8 +1,6 @@
 import asyncio
 from llama_index.core.agent.workflow import FunctionAgent
-from llama_index.llms.ollama import Ollama
 from llama_index.core.workflow import Context
-from llama_index.llms.lmstudio import LMStudio
 from llama_index.core.base.llms.types import ChatMessage, MessageRole
 from llama_index.llms.openai_like import OpenAILike
 
