@@ -9,6 +9,7 @@ GOOGLE_APP_PASSWORD: Final = os.environ.get("GOOGLE_APP_PASSWORD")
 if not GOOGLE_APP_PASSWORD:
     raise ValueError("GOOGLE_APP_PASSWORD env variable not set")
 
+# TODO: add 'cc' option
 def send_email(
     to: str,
     content: str,
