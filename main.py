@@ -33,7 +33,9 @@ ctx = Context(agent)
 async def main():
   while True:
     query = input("> ")
-    if query == "exit":break
+
+    if query == "exit": break
+
     response = await agent.run(query, ctx=ctx)
     print(response, '\n')
 
