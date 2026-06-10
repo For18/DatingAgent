@@ -1,10 +1,9 @@
 import asyncio
 from llama_index.core.agent.workflow import FunctionAgent
 from llama_index.core.workflow import Context
-from llama_index.core.base.llms.types import ChatMessage, MessageRole
 from llama_index.llms.openai_like import OpenAILike
 from Email import send_email
-
+from ContactScraper import contact_scraping_tools 
 
 # Define a simple calculator tool
 def multiply(a: float, b: float) -> float:
@@ -24,9 +23,14 @@ llm = OpenAILike(
 
 # Create an agent workflow with our calculator tool
 agent = FunctionAgent(
-    tools=[send_email],
+    tools=[send_email, *contact_scraping_tools],
     llm=llm,
-    system_prompt="You are a helpful assistant that can do basic math and send emails",
+    system_prompt="""\
+    You are a helpful assistant.
+    You MUST use the scrape_contacts tool to answer any question about finding contact information,
+    or the other relevant website contact scraping tool.
+    Never answer from memory always call the tool first.
+    """,
 )
 
 ctx = Context(agent)
