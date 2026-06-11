@@ -5,25 +5,24 @@ from llama_index.llms.openai_like import OpenAILike
 from httpx import ReadTimeout, ConnectTimeout, TimeoutException
 from Email import send_email
 from ContactScraper import contact_scraping_tools 
-from LLMConfig import get_llm
 
 MAX_RETRIES = 3
 RETRY_DELAY_SECONDS = 2
 
-# llm = OpenAILike(
-#     model="google/gemma-4-e4b",
-#     api_base="http://localhost:1234/v1",
-#     api_key="lm-studio",
-#     is_chat_model=True,
-#     is_function_calling_model=True,
-#     temperature=0.7,
-#     request_timeout=360.0,
-#     context_window=8000,
-# )
+llm = OpenAILike(
+    model="google/gemma-4-e4b",
+    api_base="http://localhost:1234/v1",
+    api_key="lm-studio",
+    is_chat_model=True,
+    is_function_calling_model=True,
+    temperature=0.7,
+    request_timeout=360.0,
+    context_window=8000,
+)
 
 agent = FunctionAgent(
     tools=[send_email, *contact_scraping_tools],
-    llm=get_llm(),
+    llm=llm,
     system_prompt="""\
     You are a helpful assistant.
     You MUST use the scrape_contacts tool to answer any question about finding contact information,
