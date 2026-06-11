@@ -4,11 +4,34 @@ from llama_index.core.workflow import Context
 from Email import send_email
 from PeopleData import people_data_tools
 from LLMConfig import get_llm
+from loguru import logger
+from enum import Enum
+
+class LoggingLevel(Enum):
+    DEBUG = 0
+    INFO  = 1
+    WARN  = 2
+    ERROR = 3
+    FATAL = 4
+
+def logging_tool(message: str, level: LoggingLevel = LoggingLevel.INFO):
+    """
+    Use to log process steps and events
+    Add the message as the first parameter and the level (DEBUG: 0, INFO: 1, WARN: 2, ERROR: 3, FATAL: 4) as the second parameter
+    """
+    match level.upper():
+        case LoggingLevel.DEBUG: logger.debug(message)
+        case LoggingLevel.INFO:  logger.info(message)
+        case LoggingLevel.WARN:  logger.warning(message)
+        case LoggingLevel.ERROR: logger.error(message)
+        case LoggingLevel.FATAL: logger.critical(message)
+
+logger.add("logs.log")
 
 agent = FunctionAgent(
-    tools=[send_email, *people_data_tools],
+    tools=[send_email, logging_tool, *people_data_tools],
     llm=get_llm(),
-    system_prompt="You are a helpful assistant that can do basic math and send emails",
+    system_prompt="You are a helpful assistant that can do basic math, send emails and log",
 )
 
 ctx = Context(agent)
