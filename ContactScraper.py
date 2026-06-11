@@ -273,30 +273,28 @@ def get_steam_contact(steam_id: str) -> dict:
         "location": data.get("loccountrycode"),
     }
 
-
-
 scrape_contacts_tool = FunctionTool.from_defaults(fn=scrape_contacts)
 reddit_contact_tool = FunctionTool.from_defaults(fn=get_reddit_contact)
 mastodon_contact_tool = FunctionTool.from_defaults(fn=get_mastodon_contact)
-keybase_conact_tool = FunctionTool.from_defaults(fn=get_keybase_contact)
-gravatar_conact_tool = FunctionTool.from_defaults(fn=get_gravatar_contact)
-pypi_conact_tool = FunctionTool.from_defaults(fn=get_pypi_contact)
-hackernews_conact_tool = FunctionTool.from_defaults(fn=get_hackernews_contact)
-devto_conact_tool = FunctionTool.from_defaults(fn=get_devto_contact)
-gitlab_conact_tool = FunctionTool.from_defaults(fn=get_gitlab_contact)
-steam_conact_tool = FunctionTool.from_defaults(fn=get_steam_contact)
-github_conact_tool = FunctionTool.from_defaults(fn=get_github_contact)
+keybase_contact_tool = FunctionTool.from_defaults(fn=get_keybase_contact)
+gravatar_contact_tool = FunctionTool.from_defaults(fn=get_gravatar_contact)
+pypi_contact_tool = FunctionTool.from_defaults(fn=get_pypi_contact)
+hackernews_contact_tool = FunctionTool.from_defaults(fn=get_hackernews_contact)
+devto_contact_tool = FunctionTool.from_defaults(fn=get_devto_contact)
+gitlab_contact_tool = FunctionTool.from_defaults(fn=get_gitlab_contact)
+steam_contact_tool = FunctionTool.from_defaults(fn=get_steam_contact)
+github_contact_tool = FunctionTool.from_defaults(fn=get_github_contact)
 
 contact_scraping_tools = [
   scrape_contacts_tool,
   reddit_contact_tool,
   mastodon_contact_tool,
-  keybase_conact_tool,
-  gravatar_conact_tool,
-  pypi_conact_tool,
-  hackernews_conact_tool,
-  devto_conact_tool,
-  gitlab_conact_tool,
-  steam_conact_tool,
-  github_conact_tool,
+  keybase_contact_tool,
+  gravatar_contact_tool,
+  pypi_contact_tool,
+  hackernews_contact_tool,
+  devto_contact_tool,
+  gitlab_contact_tool,
+  steam_contact_tool,
+  github_contact_tool,
 ]
