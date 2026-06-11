@@ -14,17 +14,17 @@ class LoggingLevel(Enum):
     ERROR = 3
     FATAL = 4
 
-def logging_tool(message: str, level: LoggingLevel = LoggingLevel.INFO):
+def logging_tool(message: str, level: str = "INFO"):
     """
     Use to log process steps and events
-    Add the message as the first parameter and the level (DEBUG: 0, INFO: 1, WARN: 2, ERROR: 3, FATAL: 4) as the second parameter
+    Add the message as the first parameter, the the level ("DEBUG", "INFO", "WARN", "ERROR", "FATAL") as the second parameter
     """
     match level.upper():
-        case LoggingLevel.DEBUG: logger.debug(message)
-        case LoggingLevel.INFO:  logger.info(message)
-        case LoggingLevel.WARN:  logger.warning(message)
-        case LoggingLevel.ERROR: logger.error(message)
-        case LoggingLevel.FATAL: logger.critical(message)
+        case "DEBUG": logger.debug(message)
+        case "INFO":  logger.info(message)
+        case "WARN":  logger.warning(message)
+        case "ERROR": logger.error(message)
+        case "FATAL": logger.critical(message)
 
 logger.add("logs.log")
 
