@@ -2,6 +2,7 @@ import smtplib
 from email.message import EmailMessage
 from typing import Final
 import os
+from loguru import logger
 
 DEFAULT_EMAIL: Final = os.environ.get("GOOGLE_APP_EMAIL")
 GOOGLE_APP_PASSWORD: Final = os.environ.get("GOOGLE_APP_PASSWORD")
@@ -25,5 +26,12 @@ def send_email(
     msg.set_content(content)
 
     with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
-        smtp.login(sender, password)
-        smtp.send_message(msg)
+        try:
+            smtp.login(sender, password)
+        except smtplib.SMTPAuthenticationError:
+            logger.error("Failed to authenticate with the email server. Login credentials may be incorrect.")
+        
+        try:
+            smtp.send_message(msg)
+        except smtplib.SMTPRecipientsRefused:
+            logger.error("Failed to send email. The recipient address is invalid.")
