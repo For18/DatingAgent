@@ -3,7 +3,7 @@ from email.message import EmailMessage
 from typing import Final
 import os
 
-DEFAULT_EMAIL: Final = "griefing.alt.number.i@gmail.com"
+DEFAULT_EMAIL: Final = os.environ.get("GOOGLE_APP_EMAIL")
 GOOGLE_APP_PASSWORD: Final = os.environ.get("GOOGLE_APP_PASSWORD")
 
 if not GOOGLE_APP_PASSWORD:
