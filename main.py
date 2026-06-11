@@ -1,5 +1,5 @@
 import asyncio
-from llama_index.core.agent.workflow import FunctionAgent
+from llama_index.core.agent.workflow import FunctionAgent, AgentStream, ToolCall
 from llama_index.core.workflow import Context
 from llama_index.core.base.llms.types import ChatMessage, MessageRole
 from llama_index.llms.openai_like import OpenAILike
@@ -36,8 +36,19 @@ async def main():
 
     if query == "exit": break
 
-    response = await agent.run(query, ctx=ctx)
-    print(response, '\n')
+    responseHandler = agent.run(query, ctx=ctx)
+    needsNewline = False
+    async for event in responseHandler.stream_events():
+        if isinstance(event, AgentStream):
+            print(event.delta, end="", flush=True)
+            needsNewline = event.delta[-1:] != "\n"
+        elif isinstance(event, ToolCall):
+            if needsNewline: print()
+            print("Tool call: " + event.tool_name + "(" + ", ".join([str(v) for v in event.tool_kwargs.values()]) + ")")
+            needsNewline = False
+    if needsNewline: print(flush=True)
+
+    response = await responseHandler
 
 # Run the agent
 if __name__ == "__main__":
