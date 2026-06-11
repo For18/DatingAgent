@@ -1,5 +1,5 @@
 {
-  name: "chromium",
+  name: "mozilla",
   use: {
     ...devices["Desktop Firefox"],
     launchOptions: {
