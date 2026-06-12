@@ -27,11 +27,13 @@ def send_email(
 
     with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
         try:
+            logger.info("Attempting to log in to the email server.")
             smtp.login(sender, password)
         except smtplib.SMTPAuthenticationError:
             logger.error("Failed to authenticate with the email server. Login credentials may be incorrect.")
         
         try:
+            logger.debug("Attempting to send email to %s", to)
             smtp.send_message(msg)
         except smtplib.SMTPRecipientsRefused:
             logger.error("Failed to send email. The recipient address is invalid.")
