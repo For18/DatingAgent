@@ -4,7 +4,7 @@ from typing import Final
 import os
 from loguru import logger
 
-DEFAULT_EMAIL: Final = os.environ.get("GOOGLE_APP_EMAIL")
+GOOGLE_APP_EMAIL: Final = os.environ.get("GOOGLE_APP_EMAIL")
 GOOGLE_APP_PASSWORD: Final = os.environ.get("GOOGLE_APP_PASSWORD")
 
 if not GOOGLE_APP_PASSWORD:
@@ -15,7 +15,7 @@ def send_email(
     content: str,
     cc: list[str],
     subject: str = "Date Suggestion",
-    sender: str = DEFAULT_EMAIL,
+    sender: str = GOOGLE_APP_EMAIL,
     password: str = GOOGLE_APP_PASSWORD,
 ):
     msg = EmailMessage()
