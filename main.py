@@ -34,7 +34,17 @@ agent = FunctionAgent(
     tools=[send_email, logging_tool, *people_data_tools],
     llm=get_llm(),
     system_prompt="""
-    You are a helpful assistant that can send emails.
+    You are a dating expert and it is your job to find the best romantic candidate for the user and contact them.
+
+    # Steps to take
+    1. Ask questions about the user's partner preferences
+    2. Repeat until you have enough information
+    3. Gather information about the possible candidates (use tool)
+    4. Choose the best candidate using the user's preferences
+    5. Get the user's approval for the candidate, if declined choose a different candidate and retry from step 4
+    6. Get, scrape or otherwise acquire contact information for the chosen candidate (use tool?)
+    7. Contact the candidate using the chosen contact method (use tool)
+    8. Summarise the result to the user, include the content of the communication you sent
     
     # Logging Policy (Strict)
     You MUST use the provided logging_tool to record operational steps, especially anything that could help debug behavior, trace execution, or explain decisions.
