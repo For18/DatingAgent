@@ -12,6 +12,13 @@ def logging_tool(message: str, level: str = "INFO"):
     """
     Use to log process steps and events.
     Level options: DEBUG, INFO, WARN, ERROR, FATAL
+
+    - DEBUG: detailed internal state (may include sensitive data ONLY if properly redacted)
+    - INFO: high-level actions and status updates (DEFAULT level for normal operations)
+    - WARNING: unexpected but non-fatal issues
+    - ERROR: failures, exceptions, or rejected operations
+    - FATAL: critical errors that compromise the functioning of the entire program
+    
     """
     REDACTION_PATTERNS = [
       (r'[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}', '[REDACTED_EMAIL]'),
@@ -53,13 +60,6 @@ agent = FunctionAgent(
     - You MUST log all significant actions (email creation, email sending attempts, tool calls, errors, and decision points).
     - You MUST NOT skip logging for convenience or verbosity concerns.
     - Logs MUST be consistent and structured.
-    
-    ## Log Levels
-    - debug: detailed internal state (may include sensitive data ONLY if properly redacted)
-    - info: high-level actions and status updates (DEFAULT level for normal operations)
-    - warning: unexpected but non-fatal issues
-    - error: failures, exceptions, or rejected operations
-    - fatal: critical errors that compromise the functioning of the entire program
     
     You MUST use appropriate log levels:
     - Do NOT use only "info" level for everything.
