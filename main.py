@@ -7,7 +7,6 @@ from LLMConfig import get_llm
 from loguru import logger
 import re
 
-
 def logging_tool(message: str, level: str = "INFO"):
     """
     Use to log process steps and events.
