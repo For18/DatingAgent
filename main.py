@@ -40,7 +40,7 @@ agent = FunctionAgent(
     - info: high-level actions and status updates (DEFAULT level for normal operations)
     - warning: unexpected but non-fatal issues
     - error: failures, exceptions, or rejected operations
-    - fatal: critical errors that comprimise the functioning of the entire program
+    - fatal: critical errors that compromise the functioning of the entire program
     
     You MUST use appropriate log levels:
     - Do NOT use only "info" level for everything.
