@@ -7,13 +7,6 @@ from LLMConfig import get_llm
 from loguru import logger
 from enum import Enum
 
-class LoggingLevel(Enum):
-    DEBUG = 0
-    INFO  = 1
-    WARN  = 2
-    ERROR = 3
-    FATAL = 4
-
 def logging_tool(message: str, level: str = "INFO"):
     """
     Use to log process steps and events
