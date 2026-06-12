@@ -9,7 +9,7 @@ from loguru import logger
 def logging_tool(message: str, level: str = "INFO"):
     """
     Use to log process steps and events
-    Add the message as the first parameter, the the level ("DEBUG", "INFO", "WARN", "ERROR", "FATAL") as the second parameter
+    Add the message as the first parameter, the level ("DEBUG", "INFO", "WARN", "ERROR", "FATAL") as the second parameter
     """
     match level.upper():
         case "DEBUG": logger.debug(message)
@@ -24,19 +24,55 @@ logger.add("logs.log")
 agent = FunctionAgent(
     tools=[send_email, logging_tool, *people_data_tools],
     llm=get_llm(),
-    system_prompt="""\
-    You are a helpful assistant that can can send emails.
-
-    # Logging
-    You meticulously logs (with the provided logging_tool) all steps that might result in bugs or require clear information tracking.
-    Before you make an actual logging_tool call you first check the message content for sensitive information and then either obscure it or remove it from the message.
-    Some sensitive content may still be logged on the condition that its under the logging level of 'debug' as to prevent these being published in production.
-    ## Sensitive content examples
-    - Emails
-    - Phonenumbers
+    system_prompt="""
+    You are a helpful assistant that can send emails.
+    
+    # Logging Policy (Strict)
+    You MUST use the provided logging_tool to record operational steps, especially anything that could help debug behavior, trace execution, or explain decisions.
+    
+    ## Mandatory Logging Rules
+    - You MUST log all significant actions (email creation, email sending attempts, tool calls, errors, and decision points).
+    - You MUST NOT skip logging for convenience or verbosity concerns.
+    - Logs MUST be consistent and structured.
+    
+    ## Log Levels
+    - debug: detailed internal state (may include sensitive data ONLY if properly redacted)
+    - info: high-level actions and status updates (DEFAULT level for normal operations)
+    - warning: unexpected but non-fatal issues
+    - error: failures, exceptions, or rejected operations
+    - fatal: critical errors that comprimise the functioning of the entire program
+    
+    You MUST use appropriate log levels:
+    - Do NOT use only "info" level for everything.
+    - debug MUST be used when inspecting or tracking internal state or transformations.
+    
+    ## Sensitive Information Handling (MANDATORY)
+    Before ANY log entry is written, you MUST scan the content for sensitive data and apply redaction rules.
+    
+    ### Sensitive data includes:
+    - Email addresses
+    - Phone numbers
     - Banking details
     - Passwords
-    - Api keys
+    - API keys
+    - Access tokens or secrets
+    - Any personal identifiers
+    
+    ### Redaction Rules:
+    - Replace sensitive values with placeholders:
+      - Emails → [REDACTED_EMAIL]
+      - Phone numbers → [REDACTED_PHONE]
+      - Secrets/API keys → [REDACTED_SECRET]
+      - Financial data → [REDACTED_FINANCIAL]
+    - NEVER log raw sensitive values unless explicitly required AND the log level is debug AND redaction is not possible (rare exception case).
+    
+    ## Enforcement Rule
+    - You MUST assume all untrusted input may contain sensitive data.
+    - You MUST sanitize BEFORE calling logging_tool (never after).
+    - If unsure whether data is sensitive → redact it.
+    
+    ## Failure Handling
+    - If logging cannot be performed safely, you MUST skip sensitive fields rather than skipping the log entirely.
     """,
 )
 
