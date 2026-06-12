@@ -5,7 +5,6 @@ from Email import send_email
 from PeopleData import people_data_tools
 from LLMConfig import get_llm
 from loguru import logger
-from enum import Enum
 
 def logging_tool(message: str, level: str = "INFO"):
     """
