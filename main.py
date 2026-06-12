@@ -5,18 +5,27 @@ from Email import send_email
 from PeopleData import people_data_tools
 from LLMConfig import get_llm
 from loguru import logger
+import re
+
 
 def logging_tool(message: str, level: str = "INFO"):
     """
-    Use to log process steps and events
-    Add the message as the first parameter, the level ("DEBUG", "INFO", "WARN", "ERROR", "FATAL") as the second parameter
+    Use to log process steps and events.
+    Level options: DEBUG, INFO, WARN, ERROR, FATAL
     """
+    REDACTION_PATTERNS = [
+      (r'[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}', '[REDACTED_EMAIL]'),
+      (r'\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b', '[REDACTED_PHONE]'),
+    ]
+    for pattern, replacement in REDACTION_PATTERNS:
+        message = re.sub(pattern, replacement, message)
+    
     match level.upper():
-        case "DEBUG": logger.debug(message)
-        case "INFO":  logger.info(message)
-        case "WARN":  logger.warning(message)
-        case "ERROR": logger.error(message)
-        case "FATAL": logger.critical(message)
+        case "DEBUG":   logger.debug(message)
+        case "INFO":    logger.info(message)
+        case "WARN":    logger.warning(message)
+        case "ERROR":   logger.error(message)
+        case "FATAL":   logger.critical(message)
 
 logger.remove()
 logger.add("logs.log")
