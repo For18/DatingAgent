@@ -13,7 +13,7 @@ if not GOOGLE_APP_EMAIL:
     raise ValueError("GOOGLE_APP_EMAIL env variable not set")
 
 def send_email(
-    to: str,
+    reciever_address: str,
     content: str,
     cc: list[str],
     subject: str = "Date Suggestion",
@@ -23,7 +23,7 @@ def send_email(
     msg = EmailMessage()
     msg['Subject'] = subject
     msg['From'] = sender
-    msg['To'] = to
+    msg['To'] = reciever_address
     msg['Cc'] = ','.join(cc)
     msg.set_content(content)
 
@@ -35,7 +35,7 @@ def send_email(
             logger.error("Failed to authenticate with the email server. Login credentials may be incorrect.")
         
         try:
-            logger.debug("Attempting to send email to %s", to)
+            logger.debug(f"Attempting to send email to {reciever_address}")
             smtp.send_message(msg)
         except smtplib.SMTPRecipientsRefused:
             logger.error("Failed to send email. The recipient address is invalid.")
