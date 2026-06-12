@@ -99,6 +99,8 @@ agent = FunctionAgent(
 ctx = Context(agent)
 
 async def main():
+  initialResponse = await agent.run("Start the process and help me find a partner. Start by asking a question.") # TODO: Stream (extract below into function?)
+  print(str(initialResponse))
   while True:
     query = input("> ")
 
