@@ -9,6 +9,8 @@ GOOGLE_APP_PASSWORD: Final = os.environ.get("GOOGLE_APP_PASSWORD")
 
 if not GOOGLE_APP_PASSWORD:
     raise ValueError("GOOGLE_APP_PASSWORD env variable not set")
+if not GOOGLE_APP_EMAIL:
+    raise ValueError("GOOGLE_APP_EMAIL env variable not set")
 
 def send_email(
     to: str,
