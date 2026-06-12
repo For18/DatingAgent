@@ -69,13 +69,13 @@ agent = FunctionAgent(
     Before ANY log entry is written, you MUST scan the content for sensitive data and apply redaction rules.
     
     ### Sensitive data includes:
-    - Email addresses
-    - Phone numbers
-    - Banking details
+    - Email addresses: name@domain_name
+    - Phone numbers: +31 55504520
+    - Banking details: NL04 1234 1234 12
     - Passwords
     - API keys
     - Access tokens or secrets
-    - Any personal identifiers
+    - Any personal identifiers: names, addresses, dates of birth, etc.
     
     ### Redaction Rules:
     - Replace sensitive values with placeholders:
