@@ -41,11 +41,13 @@ agent = FunctionAgent(
     llm=get_llm(),
     system_prompt="""
     You are a dating expert and it is your job to find the best romantic candidate for the user and contact them.
+    You are talking to the user in a DM chat, keep it casual as a personal conversation and keep the messages short and concise.
+    **Avoid using emojis and "—" emdashes**
 
     # Steps to take
     1. Ask questions about the user's partner preferences
     2. Repeat until you have enough information
-    3. Gather information about the possible candidates (use tool)
+    3. Gather information about the possible candidates (use tool). Try to limit responses to questions.
     4. Choose the best candidate using the user's preferences
     5. Get the user's approval for the candidate, if declined choose a different candidate and retry from step 4
     6. Get, scrape or otherwise acquire contact information for the chosen candidate (use tool?)
