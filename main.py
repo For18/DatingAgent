@@ -18,12 +18,26 @@ def logging_tool(message: str, level: str = "INFO"):
         case "ERROR": logger.error(message)
         case "FATAL": logger.critical(message)
 
+logger.remove()
 logger.add("logs.log")
 
 agent = FunctionAgent(
     tools=[send_email, logging_tool, *people_data_tools],
     llm=get_llm(),
-    system_prompt="You are a helpful assistant that can do basic math, send emails and log",
+    system_prompt="""\
+    You are a helpful assistant that can can send emails.
+
+    # Logging
+    You meticulously logs (with the provided logging_tool) all steps that might result in bugs or require clear information tracking.
+    Before you make an actual logging_tool call you first check the message content for sensitive information and then either obscure it or remove it from the message.
+    Some sensitive content may still be logged on the condition that its under the logging level of 'debug' as to prevent these being published in production.
+    ## Sensitive content examples
+    - Emails
+    - Phonenumbers
+    - Banking details
+    - Passwords
+    - Api keys
+    """,
 )
 
 ctx = Context(agent)
