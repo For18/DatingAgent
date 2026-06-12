@@ -2,10 +2,11 @@ import asyncio
 from llama_index.core.agent.workflow import FunctionAgent, AgentStream, ToolCall
 from llama_index.core.workflow import Context
 from Email import send_email
+from PeopleData import people_data_tools
 from LLMConfig import get_llm
 
 agent = FunctionAgent(
-    tools=[send_email],
+    tools=[send_email, *people_data_tools],
     llm=get_llm(),
     system_prompt="You are a helpful assistant that can do basic math and send emails",
 )
