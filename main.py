@@ -116,14 +116,14 @@ async def printWorkflowHandlerStream(handler: WorkflowHandler):
     await handler
 
 async def main():
-  initialResponse = await agent.run("Start the process and help the user find a partner. Start with a short introduction and asking a question.", ctx=ctx) # TODO: Stream (extract below into function?)
-  print(str(initialResponse))
-  while True:
-    query = input("> ")
+    initialResponse = await agent.run("Start the process and help the user find a partner. Start with a short introduction and asking a question.", ctx=ctx) # TODO: Stream (extract below into function?)
+    print(str(initialResponse))
+    while True:
+        query = input("> ")
 
-    if query == "exit": break
+        if query == "exit": break
 
-    await printWorkflowHandlerStream(agent.run(query, ctx=ctx))
+        await printWorkflowHandlerStream(agent.run(query, ctx=ctx))
 
 # Run the agent
 if __name__ == "__main__":
