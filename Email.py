@@ -34,7 +34,6 @@ def send_email(
     msg['Cc'] = ','.join(cc)
     msg.set_content(content)
 
-    was_email_sent: bool = False
     with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
         try:
             logger.info("Attempting to log in to the email server.")
@@ -44,8 +43,8 @@ def send_email(
         try:
             logger.debug(f"Attempting to send email to {reciever_address}")
             smtp.send_message(msg)
-            was_email_sent = True 
+            return True
         except smtplib.SMTPRecipientsRefused:
             logger.error("Failed to send email. The recipient address is invalid.")
 
-        return was_email_sent
+    return False
