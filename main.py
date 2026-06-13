@@ -1,6 +1,7 @@
 import asyncio
 from llama_index.core.agent.workflow import FunctionAgent, AgentStream, ToolCall
 from llama_index.core.workflow import Context
+from workflows.handler import WorkflowHandler
 from Email import send_email
 from PeopleData import people_data_tools
 from LLMConfig import get_llm
@@ -99,17 +100,9 @@ agent = FunctionAgent(
 
 ctx = Context(agent)
 
-async def main():
-  initialResponse = await agent.run("Start the process and help the user find a partner. Start with a short introduction and asking a question.", ctx=ctx) # TODO: Stream (extract below into function?)
-  print(str(initialResponse))
-  while True:
-    query = input("> ")
-
-    if query == "exit": break
-
-    responseHandler = agent.run(query, ctx=ctx)
+async def printWorkflowHandlerStream(handler: WorkflowHandler):
     needsNewline = False
-    async for event in responseHandler.stream_events():
+    async for event in handler.stream_events():
         if isinstance(event, AgentStream):
             print(event.delta, end="", flush=True)
             needsNewline = event.delta[-1:] != "\n"
@@ -120,8 +113,17 @@ async def main():
         elif isinstance(event, ToolCallResult):
             print(f"Tool result: {event.tool_output}")
     if needsNewline: print(flush=True)
+    await handler
 
-    response = await responseHandler
+async def main():
+  initialResponse = await agent.run("Start the process and help the user find a partner. Start with a short introduction and asking a question.", ctx=ctx) # TODO: Stream (extract below into function?)
+  print(str(initialResponse))
+  while True:
+    query = input("> ")
+
+    if query == "exit": break
+
+    await printWorkflowHandlerStream(agent.run(query, ctx=ctx))
 
 # Run the agent
 if __name__ == "__main__":
