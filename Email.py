@@ -21,8 +21,8 @@ def send_email(
     password: str = GOOGLE_APP_PASSWORD,
 ) -> bool:
     """
-     Used to send emails over google SMTP
-     returns a boolean based on if the email was successfully sent
+    Sends an email with the given data.
+    Should be used when contacting a candidate
     """
 
     msg = EmailMessage()
