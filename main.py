@@ -1,4 +1,5 @@
 import asyncio
+from colorama import Fore as Foreground, Back as Background, Style
 from llama_index.core.agent.workflow import FunctionAgent, AgentStream, ToolCall
 from llama_index.core.workflow import Context
 from workflows.handler import WorkflowHandler
@@ -106,19 +107,19 @@ async def printWorkflowHandlerStream(handler: WorkflowHandler):
     async for event in handler.stream_events():
         if isinstance(event, AgentStream):
             if event.thinking_delta:
-                print(event.thinking_delta, end="")
+                print("\x1B[38;2;85;85;85m" + event.thinking_delta, end="")
                 was_reasoning = True
             else:
                 if was_reasoning: print() # When switching from reasoning to non-reasoning, insert a newline
                 was_reasoning = False
-                print(event.delta, end="", flush=True)
+                print(Style.RESET_ALL + event.delta, end="", flush=True)
                 needsNewline = event.delta[-1:] != "\n"
         elif isinstance(event, ToolCall):
             if needsNewline: print()
-            print("Tool call: " + event.tool_name + "(" + ", ".join([str(v) for v in event.tool_kwargs.values()]) + ")")
+            print(Foreground.YELLOW + "Tool call: " + event.tool_name + "(" + ", ".join([str(v) for v in event.tool_kwargs.values()]) + ")")
             needsNewline = False
         elif isinstance(event, ToolCallResult):
-            print(f"Tool result: {event.tool_output}")
+            print(Foreground.CYAN + f"Tool result: {event.tool_output}")
     if needsNewline: print(flush=True)
     await handler
 
