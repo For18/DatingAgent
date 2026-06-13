@@ -102,10 +102,17 @@ ctx = Context(agent)
 
 async def printWorkflowHandlerStream(handler: WorkflowHandler):
     needsNewline = False
+    was_reasoning = True
     async for event in handler.stream_events():
         if isinstance(event, AgentStream):
-            print(event.delta, end="", flush=True)
-            needsNewline = event.delta[-1:] != "\n"
+            if event.thinking_delta:
+                print(event.thinking_delta, end="")
+                was_reasoning = True
+            else:
+                if was_reasoning: print() # When switching from reasoning to non-reasoning, insert a newline
+                was_reasoning = False
+                print(event.delta, end="", flush=True)
+                needsNewline = event.delta[-1:] != "\n"
         elif isinstance(event, ToolCall):
             if needsNewline: print()
             print("Tool call: " + event.tool_name + "(" + ", ".join([str(v) for v in event.tool_kwargs.values()]) + ")")
