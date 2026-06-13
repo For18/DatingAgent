@@ -15,7 +15,7 @@ if not GOOGLE_APP_EMAIL:
 def send_email(
     reciever_address: str,
     content: str,
-    cc: list[str],
+    cc: list[str] = [],
     subject: str = "Date Suggestion",
     sender: str = GOOGLE_APP_EMAIL,
     password: str = GOOGLE_APP_PASSWORD,
