@@ -23,6 +23,8 @@ def send_email(
     """
     Sends an email with the given data.
     Should be used when contacting a candidate
+
+    Returns boolean for action success
     """
 
     msg = EmailMessage()
