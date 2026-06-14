@@ -134,7 +134,7 @@ async def main():
     while True:
         query = input("> ")
 
-        if query == "exit": break
+        if query == "/exit": break
 
         await printWorkflowHandlerStream(agent.run(query, ctx=ctx))
 
