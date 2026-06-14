@@ -39,6 +39,7 @@ def query_candidates(
     The age filters expect an **integer**: "26", "35" etc.
     Regexes are full matched: /hello/ + "hello world" -> false
     Regexes are case-insensitive: /hello/ + "Hello" -> true
+    The `city`, `state`, and `country` need to be separated; split locations into these fields
 
     Returns a JSON string of the filtered candidates
     """

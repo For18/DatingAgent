@@ -1,6 +1,8 @@
 import asyncio
+from colorama import Fore as Foreground, Back as Background, Style
 from llama_index.core.agent.workflow import FunctionAgent, AgentStream, ToolCall
 from llama_index.core.workflow import Context
+from workflows.handler import WorkflowHandler
 from Email import send_email
 from PeopleData import people_data_tools
 from LLMConfig import get_llm
@@ -99,29 +101,36 @@ agent = FunctionAgent(
 
 ctx = Context(agent)
 
-async def main():
-  initialResponse = await agent.run("Start the process and help the user find a partner. Start with a short introduction and asking a question.", ctx=ctx) # TODO: Stream (extract below into function?)
-  print(str(initialResponse))
-  while True:
-    query = input("> ")
-
-    if query == "exit": break
-
-    responseHandler = agent.run(query, ctx=ctx)
+async def printWorkflowHandlerStream(handler: WorkflowHandler):
     needsNewline = False
-    async for event in responseHandler.stream_events():
+    was_reasoning = True
+    async for event in handler.stream_events():
         if isinstance(event, AgentStream):
-            print(event.delta, end="", flush=True)
-            needsNewline = event.delta[-1:] != "\n"
+            if event.thinking_delta:
+                print("\x1B[38;2;85;85;85m" + event.thinking_delta, end="")
+                was_reasoning = True
+            else:
+                if was_reasoning: print() # When switching from reasoning to non-reasoning, insert a newline
+                was_reasoning = False
+                print(Style.RESET_ALL + event.delta, end="", flush=True)
+                needsNewline = event.delta[-1:] != "\n"
         elif isinstance(event, ToolCall):
             if needsNewline: print()
-            print("Tool call: " + event.tool_name + "(" + ", ".join([str(v) for v in event.tool_kwargs.values()]) + ")")
+            print(Foreground.YELLOW + "Tool call: " + event.tool_name + "(" + ", ".join([str(v) for v in event.tool_kwargs.values()]) + ")")
             needsNewline = False
         elif isinstance(event, ToolCallResult):
-            print(f"Tool result: {event.tool_output}")
+            print(Foreground.CYAN + f"Tool result: {event.tool_output}")
     if needsNewline: print(flush=True)
+    await handler
 
-    response = await responseHandler
+async def main():
+    await printWorkflowHandlerStream(agent.run("Start the process and help the user find a partner. Start with a short introduction and asking a question.", ctx=ctx))
+    while True:
+        query = input("> ")
+
+        if query == "exit": break
+
+        await printWorkflowHandlerStream(agent.run(query, ctx=ctx))
 
 # Run the agent
 if __name__ == "__main__":
