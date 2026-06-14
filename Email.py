@@ -23,6 +23,7 @@ def send_email(
     """
     Sends an email with the given data.
     Should be used when contacting a candidate
+    If the user provides their email you should include them in the cc so they can track progress
 
     Returns boolean for action success
     """
