@@ -32,7 +32,7 @@ def query_candidates(
     country_regex: Optional[str] = None,
     job_title_regex: Optional[str] = None,
 ) -> str: 
-    f"""
+    """
     Retrieves data about people candidates matching the specified criteria provided as arguments.
     For optimal results, call this multiple times with varied and specific filters
 
