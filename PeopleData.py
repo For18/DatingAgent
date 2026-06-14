@@ -1,5 +1,6 @@
 import json
 import re
+from typing import Optional
 
 people_data_file_path = "data/people.json"
 
@@ -22,14 +23,14 @@ def get_all_candidate_data() -> str:
         return file.read()
 
 def query_candidates(
-    gender: str = None,
-    min_age: str = "18", max_age: str = "100",
+    gender: Optional[str] = None,
+    min_age: str | int = "18", max_age: str | int = "100",
     email_required: bool = False,
     phone_required: bool = False,
-    city_regex: str = None,
-    state_regex: str = None,
-    country_regex: str = None,
-    job_title_regex: str = None,
+    city_regex: Optional[str] = None,
+    state_regex: Optional[str] = None,
+    country_regex: Optional[str] = None,
+    job_title_regex: Optional[str] = None,
 ) -> str: 
     f"""
     Retrieves data about people candidates matching the specified criteria provided as arguments.
@@ -46,7 +47,7 @@ def query_candidates(
 
     min_age, max_age = int(min_age), int(max_age)
 
-    if (gender.lower() != "male" and gender.lower() != "female"):
+    if gender is not None and (gender.lower() != "male" and gender.lower() != "female"):
         raise ValueError(f"Invalid gender {gender}")
     if (min_age < 18):
         raise ValueError("No pedophelia allowed")
