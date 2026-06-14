@@ -130,13 +130,17 @@ async def printWorkflowHandlerStream(handler: WorkflowHandler) -> float:
     return tokens / (end_time - start_time)
 
 async def main():
-    await printWorkflowHandlerStream(agent.run("Start the process and help the user find a partner. Start with a short introduction and asking a question.", ctx=ctx))
+    throughput = await printWorkflowHandlerStream(agent.run("Start the process and help the user find a partner. Start with a short introduction and asking a question.", ctx=ctx))
     while True:
         query = input("> ")
 
         if query == "/exit": break
+        elif query == "/throughput":
+            if throughput != None: print(f"{round(throughput, 2)} tokens/s")
+            else: print("No throughput data available")
+            continue
 
-        await printWorkflowHandlerStream(agent.run(query, ctx=ctx))
+        throughput = await printWorkflowHandlerStream(agent.run(query, ctx=ctx))
 
 # Run the agent
 if __name__ == "__main__":
