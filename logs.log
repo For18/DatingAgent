@@ -1,0 +1,29 @@
+2026-06-11 15:39:24.059 | INFO     | Email:send_email:30 - Logged in to email server as griefing.alt.number.i@gmail.com
+2026-06-11 15:39:24.620 | INFO     | Email:send_email:36 - Email sent successfully to matthijs06vries@gmail.com
+2026-06-11 17:36:50.880 | INFO     | __main__:logging_tool:20 - Attempting to send email to matthijs06vries@gmail.com with subject '69' and content '420'.
+2026-06-11 17:36:50.887 | INFO     | __main__:logging_tool:20 - Email sending process completed.
+2026-06-11 17:36:51.278 | INFO     | Email:send_email:30 - Logged in to email server as griefing.alt.number.i@gmail.com
+2026-06-11 17:36:52.187 | INFO     | Email:send_email:36 - Email sent successfully to matthijs06vries@gmail.com
+2026-06-11 18:26:59.723 | INFO     | __main__:logging_tool:20 - Attempting to send email to matthijs06vries@gmail.com with subject '69' and content '420' using the logging_tool for process tracking.
+2026-06-11 18:26:59.735 | INFO     | __main__:logging_tool:20 - Successfully sent email to matthijs06vries@gmail.com. Process complete.
+2026-06-11 18:27:00.048 | INFO     | Email:send_email:30 - Logged in to email server as griefing.alt.number.i@gmail.com
+2026-06-11 18:27:00.726 | INFO     | Email:send_email:36 - Email sent successfully to matthijs06vries@gmail.com
+2026-06-11 18:29:31.618 | INFO     | Email:send_email:30 - Logged in to email server as griefing.alt.number.i@gmail.com
+2026-06-11 18:29:32.097 | INFO     | Email:send_email:36 - Email sent successfully to matthijs06vries@gmail.com
+2026-06-11 18:46:37.374 | INFO     | Email:send_email:30 - Logged in to email server as griefing.alt.number.i@gmail.com
+2026-06-11 18:46:37.781 | INFO     | Email:send_email:36 - Email sent successfully to matthijs06vries@gmail.com
+2026-06-11 18:56:22.862 | INFO     | Email:send_email:30 - Logged in to email server as griefing.alt.number.i@gmail.com
+2026-06-11 18:56:23.537 | INFO     | Email:send_email:36 - Email sent successfully to matthijs06vries@gmail.com
+2026-06-11 19:06:17.473 | INFO     | Email:send_email:30 - Logged in to email server as griefing.alt.number.i@gmail.com
+2026-06-11 19:06:17.934 | INFO     | Email:send_email:36 - Email sent successfully to 24071765@student.hhs.nl
+2026-06-11 20:54:39.385 | DEBUG    | __main__:logging_tool:23 - test message
+2026-06-11 20:54:39.387 | INFO     | __main__:logging_tool:24 - test message
+2026-06-11 20:54:39.389 | WARNING  | __main__:logging_tool:25 - test message
+2026-06-11 20:54:39.391 | ERROR    | __main__:logging_tool:26 - test message
+2026-06-11 20:54:39.395 | CRITICAL | __main__:logging_tool:27 - test message
+2026-06-11 21:24:52.500 | DEBUG    | __main__:logging_tool:22 - Testing logging_tool with DEBUG level
+2026-06-11 21:24:52.502 | INFO     | __main__:logging_tool:23 - Testing logging_tool with INFO level
+2026-06-11 21:24:52.504 | WARNING  | __main__:logging_tool:24 - Testing logging_tool with WARN level
+2026-06-11 21:24:52.509 | ERROR    | __main__:logging_tool:25 - Testing logging_tool with ERROR level
+2026-06-11 21:24:52.511 | CRITICAL | __main__:logging_tool:26 - Testing logging_tool with FATAL level
+2026-06-11 21:34:20.813 | INFO     | __main__:logging_tool:23 - Email successfully sent to 24071765@student.hhs.nl with subject G and content aye
