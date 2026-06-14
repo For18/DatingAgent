@@ -111,7 +111,7 @@ async def printWorkflowHandlerStream(handler: WorkflowHandler) -> float:
         if isinstance(event, AgentStream):
             tokens += 1
             if event.thinking_delta:
-                print("\x1B[38;2;85;85;85m" + event.thinking_delta, end="")
+                print("\x1B[38;2;85;85;85m" + event.thinking_delta, end="", flush=True)
                 was_reasoning = True
             else:
                 if was_reasoning: print() # When switching from reasoning to non-reasoning, insert a newline
