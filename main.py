@@ -1,4 +1,5 @@
 import asyncio
+import time
 from colorama import Fore as Foreground, Back as Background, Style
 from llama_index.core.agent.workflow import FunctionAgent, AgentStream, ToolCall
 from llama_index.core.workflow import Context
@@ -101,11 +102,14 @@ agent = FunctionAgent(
 
 ctx = Context(agent)
 
-async def printWorkflowHandlerStream(handler: WorkflowHandler):
+async def printWorkflowHandlerStream(handler: WorkflowHandler) -> float:
     needsNewline = False
     was_reasoning = True
+    tokens = 0
+    start_time = time.time()
     async for event in handler.stream_events():
         if isinstance(event, AgentStream):
+            tokens += 1
             if event.thinking_delta:
                 print("\x1B[38;2;85;85;85m" + event.thinking_delta, end="")
                 was_reasoning = True
@@ -122,6 +126,8 @@ async def printWorkflowHandlerStream(handler: WorkflowHandler):
             print(Foreground.CYAN + f"Tool result: {event.tool_output}")
     if needsNewline: print(flush=True)
     await handler
+    end_time = time.time()
+    return tokens / (end_time - start_time)
 
 async def main():
     await printWorkflowHandlerStream(agent.run("Start the process and help the user find a partner. Start with a short introduction and asking a question.", ctx=ctx))
